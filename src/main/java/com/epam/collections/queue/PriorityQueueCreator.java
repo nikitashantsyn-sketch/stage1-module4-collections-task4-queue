@@ -5,5 +5,11 @@ import java.util.PriorityQueue;
 
 public class PriorityQueueCreator {
     public PriorityQueue<String> createPriorityQueue(List<String> firstList, List<String> secondList) {
+        PriorityQueue<String> priorityQueue = new PriorityQueue<>((x,y) ->y.compareTo(x));
+        //firstList.sort(String::compareToIgnoreCase);
+        //secondList.sort(String::compareToIgnoreCase);
+        priorityQueue.addAll(firstList);
+        priorityQueue.addAll(secondList);
+        return priorityQueue;
     }
 }
