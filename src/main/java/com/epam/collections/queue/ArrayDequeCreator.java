@@ -15,14 +15,19 @@ public class ArrayDequeCreator extends PriorityQueue<String> {
         queue.addAll(integerQueue);
         return n;
     }
-    public Integer addToHead(Queue<Integer> queue,Integer n){
+    public Integer addToHead(Queue<Integer> queueFrom,Queue<Integer> queueTo){
         Queue<Integer> integerQueue = new ArrayDeque<>();
 
-        while (!queue.isEmpty()){
-            integerQueue.add(queue.poll());
+        while (queueFrom.size() != 1){
+            integerQueue.add(queueFrom.poll());
         }
-        queue.add(n);
-        queue.addAll(integerQueue);
+        int n = queueFrom.poll();
+        queueTo.add(n);
+        queueFrom.addAll(integerQueue);
+        queueFrom.add(queueTo.poll());
+        queueFrom.add(queueTo.poll());
+
+
         return n;
     }
     public ArrayDeque<Integer> createArrayDeque(Queue<Integer> firstQueue, Queue<Integer> secondQueue) {
@@ -33,16 +38,17 @@ public class ArrayDequeCreator extends PriorityQueue<String> {
         arrayDeque.add(secondQueue.poll());
         while (!firstQueue.isEmpty() || !secondQueue.isEmpty()){
             if(!firstQueue.isEmpty()){
-                addToHead(firstQueue,arrayDeque.poll());
-                arrayDeque.add(getFirstElement(firstQueue));
-                arrayDeque.add(getFirstElement(firstQueue));
+                addToHead(arrayDeque,firstQueue);
+                //arrayDeque.add(firstQueue.poll());
+               //arrayDeque.add(firstQueue.poll());
             }
             if(!secondQueue.isEmpty()){
-                addToHead(secondQueue,arrayDeque.poll());
-                arrayDeque.add(getFirstElement(secondQueue));
-                arrayDeque.add(getFirstElement(secondQueue));
+                addToHead(arrayDeque,secondQueue);
+                //arrayDeque.add(secondQueue.poll());
+               // arrayDeque.add(secondQueue.poll());
             }
         }
+
         return arrayDeque;
     }
 }
